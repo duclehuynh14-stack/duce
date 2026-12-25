@@ -16,7 +16,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .logo{display:flex;align-items:center;gap:12px;font-size:34px;font-weight:700;color:var(--teal);letter-spacing:-.5px}
 .logo img{width:54px;height:54px;object-fit:contain}
 .xp{margin-left:auto;background:#FFF3D6;border:2px solid #FFE3A3;border-radius:999px;padding:8px 18px;font-weight:700;color:#8A5A00;display:flex;align-items:center;gap:8px;font-size:18px}
-.xp img{width:26px;height:26px;object-fit:contain}
+.xp img{width:38px;height:38px;object-fit:cover;border-radius:50%}
+.xp{cursor:pointer}
 .greet{color:var(--muted);font-size:17px;margin:8px 2px 2px}
 h1.big{font-size:42px;color:var(--teal);margin:2px 0 18px;letter-spacing:-.5px}
 .hero{position:relative;background:linear-gradient(135deg,#FFE9CB,#FFE0D2);border-radius:34px;padding:30px;overflow:hidden;box-shadow:var(--shadow)}
@@ -154,6 +155,11 @@ body.phone .qtext{font-size:18.5px}
 .vrow .m{flex:1;color:#33413B;font-size:16px}
 .vrow button{font-size:20px;background:var(--mint);border-radius:999px;width:42px;height:42px;flex:none}
 body.phone .vrow{flex-wrap:wrap}.body.phone .vrow .w{min-width:60%}
+
+.optrow{display:flex;gap:8px;align-items:stretch}
+.optrow .opt{flex:1}
+.speakbtn{flex:none;width:52px;border-radius:16px;background:var(--mint);font-size:22px}
+.speakbtn:active{transform:scale(.94)}
 </style></head>
 <body>
 <div id="app"></div>
@@ -205,7 +211,7 @@ function go(name,arg){SFX.click();view={name,arg};render();window.scrollTo({top:
 function header(){
  return `<div class="topbar"><div class="logo"><img src="${IMG.cat}" alt="">ducE</div>
  ${user?`<button class="userchip" onclick="editUser()"><img src="${AVATARS[user.avatar]}" alt=""><span>${esc(user.name)}</span></button>`:''}
- <div class="xp"><img src="${IMG.trophy}" alt="">${xp()} XP</div></div>`;
+ <button class="xp" onclick="go('tree')" title="Cây học tập"><img src="${GIFS[treeStage()-1]}" alt="Cây học tập">${xp()} XP</button></div>`;
 }
 function editUser(){SFX.click();view={name:'login'};render();window.scrollTo({top:0})}
 function render(){nav();({home:renderHome,stages:renderStages,stage:renderStage,grammar:renderGrammar,vocab:renderVocab,tree:renderTree,login:renderLogin})[view.name]()}
@@ -319,7 +325,10 @@ function qcard(s,it){
  const key='s'+s.id+'q'+it.n, done=progress[key];
  let body='';
  if(it.is_mcq){
-  body=`<div class="opts">${'ABCD'.split('').map(L=>`<button class="opt" id="${key}${L}" onclick="pick('${key}','${L}','${it.answer}',event)"><span class="letter">${L}</span>${esc(it.options[L])}</button>`).join('')}</div>`;
+  const speak=(s.id===5||s.id===6);
+  body=`<div class="opts">${'ABCD'.split('').map(L=>speak
+   ?`<div class="optrow"><button class="opt" id="${key}${L}" onclick="pick('${key}','${L}','${it.answer}',event)"><span class="letter">${L}</span>${esc(it.options[L])}</button><button class="speakbtn" onclick="speakWord('${esc(it.options[L]).replace(/'/g,"\\'")}')" aria-label="Nghe đọc ${esc(it.options[L])}">🔊</button></div>`
+   :`<button class="opt" id="${key}${L}" onclick="pick('${key}','${L}','${it.answer}',event)"><span class="letter">${L}</span>${esc(it.options[L])}</button>`).join('')}</div>`;
  }else{
   body=`<textarea id="${key}ta" placeholder="Em thử viết câu trả lời của mình vào đây nhé…" oninput="SFX.type()"></textarea>
   <button class="btn-soft" onclick="reveal('${key}',event)">Xem đáp án gợi ý</button>`;
