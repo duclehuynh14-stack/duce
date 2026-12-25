@@ -125,6 +125,23 @@ textarea:focus{outline:none;border-color:#2FBF8F}
  .qtext{font-size:18.5px}
  .backrow h2{font-size:22px}
 }
+
+body.desktop #app{max-width:1180px}
+body.desktop .grid,body.desktop .stage-list,body.desktop .opts{grid-template-columns:1fr 1fr}
+body.desktop .avatar-grid{grid-template-columns:repeat(7,1fr)}
+body.phone #app{max-width:560px;padding:14px 16px 118px}
+body.phone .grid,body.phone .stage-list,body.phone .opts{grid-template-columns:1fr}
+body.phone .avatar-grid{grid-template-columns:repeat(4,1fr)}
+body.phone .userchip span{display:none}
+body.phone h1.big{font-size:34px}
+body.phone .hero{padding:24px 22px}
+body.phone .hero h2{font-size:27px;max-width:58%;margin-top:18px}
+body.phone .hero p{max-width:56%;font-size:15.5px}
+body.phone .hero img.cat{width:150px;height:150px;right:10px;top:52px}
+body.phone .pcard .art{width:32%;min-height:132px}
+body.phone .pcard h3{font-size:21px}
+body.phone .pcard .num{font-size:26px}
+body.phone .qtext{font-size:18.5px}
 </style></head>
 <body>
 <div id="app"></div>
@@ -134,6 +151,15 @@ const DATA={"stages": [{"id": 1, "title": "A1. Câu bị động - Passive voice
 const ENDPOINT="https://script.google.com/macros/s/AKfycbwfP5aUF6T1eYjhKhjTcur-7sGXD64r5PMgkxQyDnAQQardmVa_ZF6cvcv8ppdzsqSfqw/exec";
 const $=s=>document.querySelector(s);
 let user=JSON.parse(localStorage.getItem('duce_user')||'null');
+
+function detectDevice(){
+ const w=window.innerWidth,h=window.innerHeight;
+ const portrait=h>w, touch=('ontouchstart' in window)||navigator.maxTouchPoints>0;
+ const phone=(w<=820)||(portrait&&w<=1024&&touch)||(portrait&&w/h<=0.75);
+ document.body.classList.toggle('phone',phone);
+ document.body.classList.toggle('desktop',!phone);
+}
+detectDevice();window.addEventListener('resize',detectDevice);window.addEventListener('orientationchange',detectDevice);
 let view={name:user?'home':'login'}, progress=JSON.parse(localStorage.getItem('duce_progress')||'{}');
 function save(){localStorage.setItem('duce_progress',JSON.stringify(progress))}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
